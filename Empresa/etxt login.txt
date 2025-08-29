@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <title>Login</title>
+    </head>
+    <body>
+        <h1>Faça login</h1>
+        <form method="POST" action="login.php">
+        <label>Login:</label>
+        <input type="text" name="cpf" placeholder="Digite seu CPF"><br><br>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" placeholder="Digite uma senha"><br><br>
+
+        <input type="submit" value="Entrar">
+
+        </form>
+    <body>
+</html>
+
+<?php
+session_start();
+include('conexao.php');
+
+$verifica = "SELECT * FROM administrador WHERE cpf = '$cpf' AND senha = '$senha'";
+$verificar = mysqli_query($conn, $verifica);
+?>
